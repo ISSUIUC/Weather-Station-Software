@@ -1,1 +1,1 @@
-Unit testing repository for the MIDAS-Mini sensor suite.
+Unit testing repository for the Weather Station sensor suite.

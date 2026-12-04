@@ -1,4 +1,4 @@
-# MIDAS Flight Code
+# Weather Station Code
 
 ## Getting Started
 
