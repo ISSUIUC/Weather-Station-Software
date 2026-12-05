@@ -21,10 +21,10 @@
 #include <lsm6dsv320x.h> //should we use _reg file instead?
 // SPISettings MMCSPISETTINGS = SPISettings(2000000, MSBFIRST, SPI_MODE0);
 
+//define all functions
 #define WAIT_FOR_SERIAL
-
-// #define MCU_TEST
-// #define I2C_SCAN
+#define MCU_TEST
+#define I2C_SCAN
 // #define ENABLE_BAROMETER
 // #define ENABLE_GPS
 // #define ENABLE_LORA
@@ -122,9 +122,6 @@ void OnCadDone(bool cadResult)
 	bool light_state = false;
 #endif
 
-bool cur_light_state = false;
-
-#endif
 
 void setup() {
 	Serial.begin(9600);
@@ -141,7 +138,6 @@ void setup() {
 	delay(1000);
 
     SPI.begin(SPI_SCK, SPI_MISO, SPI_MOSI);
-
 	Wire.begin(I2C_SDA, I2C_SCL);
 	Serial.println("Initialized SPI");
 
@@ -150,19 +146,23 @@ void setup() {
 	pinMode(LED_GREEN, OUTPUT);
 	pinMode(LED_BLUE, OUTPUT);
 
+	const int CS_pins[] = {LR2021_CS, MAX_CS_1, MAX_CS_2, MAX_CS_3};
+	for (int i = 0; i < sizeof(CS_pins)/sizeof(CS_pins[0]); i++) {
+		pinMode(CS_pins[i], OUTPUT);
+		digitalWrite(CS_pins[i], HIGH); // deselect all CS pins initially
+	}
 
-	digitalWrite(LR2021_CS, HIGH);
-	digitalWrite(MAX_CS_1, HIGH);
-	digitalWrite(MAX_CS_2, HIGH); 
-	digitalWrite(MAX_CS_3, HIGH); 
+	pinMode(RS485_RECEIVER_DRIVER_EN, OUTPUT);
+	pinMode(RS485_RECEIVER_N_EN, OUTPUT);
 
-
+	digitalWrite(RS485_RECEIVER_DRIVER_EN, LOW); // Set RS485 driver enable LOW initially
+	digitalWrite(RS485_RECEIVER_N_EN, LOW); // Set RS485 receiver enable
 
 	#ifdef ENABLE_LORA //need to update this
 
 		Serial.println("Initializing LoRa");
 
-		hwConfig.CHIP_TYPE = SX1262_CHIP;		  // Example uses an eByte E22 module with an SX1262
+		hwConfig.CHIP_TYPE = LR2021_CHIP;
 		hwConfig.PIN_LORA_RESET = E22_RESET; // LORA RESET
 		hwConfig.PIN_LORA_NSS = E22_CS;	  // LORA SPI CS
 		hwConfig.PIN_LORA_SCLK = SPI_SCK;	  // LORA SPI CLK
