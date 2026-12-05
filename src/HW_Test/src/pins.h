@@ -1,79 +1,59 @@
 #pragma once
 
 // SPI sensor bus
-#define SPI_MISO 3
-#define SPI_MOSI 2
-#define SPI_SCK 1
-
-// barometer chip select
-#define MS5611_CS 44
-
-// magnetometer chip select
-#define MMC5983_CS 4
-#define MAG_INT 7
-
-// IMU chip select, interrupt
-#define LSM_INT1 15
-#define LSM_INT2 42
-#define LSM6DSV320X_CS 43
-
-// i2c bus pins
-#define I2C_SDA 21
-#define I2C_SCL 26
-
-// Buzzer pins
-#define BUZZER_PIN 12
-#define BUZZER_CHANNEL 1
-
-// GPIO Expander pins
-#define EXP_RESET 13
-#define EXP_INT 48
-
-// GPS pins
-#define SAM_RESET 5
-
-// pyro pins
-#define PYRO_GLOBAL_ARM_PIN GpioAddress(0, 3)
-#define PYROA_FIRE_PIN GpioAddress(0, 0)
-#define PYROB_FIRE_PIN GpioAddress(0, 1)
-#define PYROC_FIRE_PIN GpioAddress(0, 7)
-#define PYROD_FIRE_PIN GpioAddress(0, 6)
-#define PYRO_PG GpioAddress(0, 4)
-
-// Continuity pins (on the ADC)
-#define SENSE_A 0
-#define SENSE_B 1
-#define SENSE_C 4
-#define SENSE_D 5
-
-// Voltage pins (on the ADC)
-#define PYRO_SENSE 2
-#define VCAP_SENSE 6
-#define VBAT_SENSE 7
-
-// E22 (radio)
-#define E22_CS 37
-#define E22_DI01 41
-#define E22_DI03 40
-#define E22_BUSY 38
-#define E22_RXEN 39
-#define E22_RESET 6
+#define SPI_MISO 5
+#define SPI_MOSI 3
+#define SPI_SCK 6
 
 // LEDs
-#define LED_BLUE   8
-#define LED_GREEN  9
-#define LED_ORANGE 10
-#define LED_RED    11
+#define LED_BLUE   47
+#define LED_GREEN  43 //TXDO transmit out (may need to update)
+#define LED_ORANGE 44 //RXDO receive in (may need to update)
+#define LED_RED    35
 
-// FLASH memory pins
+// I2C bus pins
+#define I2C_SDA 26
+#define I2C_SCL 21
+#define SAM_RESET 18 //not sure where this goes -> was GPS pin before
 
-#define FLASH_CMD 47
-#define FLASH_CLK 16
-#define FLASH_DAT0 33
-#define FLASH_DAT1 34
-#define FLASH_DAT2 18
-#define FLASH_DAT3 17
+//microSD card connector
+#define SD_CMD 36
+#define SD_CLK 33
+#define SD_DAT0 48
 
-//Board to Board pins
-#define B2B_EN 36
-#define B2B_READY 35
+//MCU debug pins
+#define BOOT_SW 0
+
+// Battery voltage
+#define VBAT_SENSE 2
+
+// LoRa radio
+#define LR2021_CS 37
+#define LR2021_BUSY 38
+#define LR2021_nRST 39
+#define LR2021_GPIO9 40
+#define LR2021_GPIO8 41
+#define LR2021_GPIO7 42
+
+//UART pins
+#define UART_TX 14
+#define UART_RX 17
+
+//K-Type Thermocouple ADC #1
+#define MAX_1_FAULT 12
+#define MAX_1_DATA_READY 8
+#define MAX_CS_1 9
+
+//K-Type Thermocouple ADC #2
+#define MAX_2_FAULT 13
+#define MAX_2_DATA_READY 7
+#define MAX_CS_2 10
+
+//K-Type Thermocouple ADC #3
+#define MAX_3_FAULT 1
+#define MAX_3_DATA_READY 4
+#define MAX_CS_3 11
+
+//RS485 Transceiver
+#define RS485_RECEIVER_DRIVER_EN 15
+#define RS485_RECEIVER_N_EN 16
